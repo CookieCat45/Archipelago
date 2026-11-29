@@ -14,7 +14,6 @@ from worlds.AutoWorld import World, WebWorld, CollectionState
 from worlds.generic.Rules import add_rule
 from typing import List, Dict, TextIO
 from worlds.LauncherComponents import Component, components, icon_paths, launch as launch_component, Type
-from Utils import local_path
 
 
 def launch_client(*args: str):
