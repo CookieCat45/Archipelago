@@ -48,19 +48,16 @@ def get_total_locations(world: "HatInTimeWorld") -> int:
 
 def location_dlc_enabled(world: "HatInTimeWorld", location: str) -> bool:
     data = location_table.get(location) or event_locs.get(location)
-
     if data.dlc_flags == HatDLC.none:
         return True
-    elif data.dlc_flags == HatDLC.dlc1 and world.is_dlc1():
-        return True
-    elif data.dlc_flags == HatDLC.dlc2 and world.is_dlc2():
-        return True
-    elif data.dlc_flags == HatDLC.death_wish and world.is_dw():
-        return True
-    elif data.dlc_flags == HatDLC.dlc2_dw and world.is_dlc2() and world.is_dw():
-        return True
+    if data.dlc_flags & HatDLC.dlc1 and not world.is_dlc1():
+        return False
+    if data.dlc_flags & HatDLC.dlc2 and not world.is_dlc2():
+        return False
+    if data.dlc_flags & HatDLC.death_wish and not world.is_dw():
+        return False
 
-    return False
+    return True
 
 
 def is_location_valid(world: "HatInTimeWorld", location: str) -> bool:
@@ -1112,7 +1109,7 @@ zero_jumps_expert = {
     "Sleepy Subcon (Zero Jumps)": LocData(0, "Time Rift - Sleepy Subcon", required_hats=[HatType.ICE],
                                           dlc_flags=HatDLC.death_wish),
 
-    "Ship Shape (Zero Jumps)": LocData(0, "Ship Shape", required_hats=[HatType.ICE], dlc_flags=HatDLC.death_wish, grab=True),
+    "Ship Shape (Zero Jumps)": LocData(0, "Ship Shape", required_hats=[HatType.ICE], dlc_flags=HatDLC.dlc1_dw, grab=True),
 }
 
 zero_jumps = {
