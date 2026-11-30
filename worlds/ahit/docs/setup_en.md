@@ -22,7 +22,7 @@
 3. Click the **Betas** tab. In the **Beta Participation** dropdown, select `tcplink2`.
 
 
-4. Start up the game. In Game Settings, make sure **Enable Developer Console** is checked.
+4. Once the `tcplink2` beta finishes downloading, start up the game. In Game Settings, make sure **Enable Developer Console** is checked.
 
 
 5. You should now be good to go. See below for more details on how to use the mod and connect to an Archipelago game.
