@@ -16,16 +16,10 @@
 1. Subscribe to the [Archipelago workshop mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3026842601).
 
 
-2. In your Steam library, right-click on **A Hat in Time** in the list of games and click on **Properties**.
+2. Start up the game. In Game Settings, make sure **Enable Developer Console** is checked.
 
 
-3. Click the **Betas** tab. In the **Beta Participation** dropdown, select `tcplink2`.
-
-
-4. Once the `tcplink2` beta finishes downloading, start up the game. In Game Settings, make sure **Enable Developer Console** is checked.
-
-
-5. You should now be good to go. See below for more details on how to use the mod and connect to an Archipelago game.
+3. You should now be good to go. See below for more details on how to use the mod and connect to an Archipelago game.
 
 
 ## Connecting to the Archipelago server
