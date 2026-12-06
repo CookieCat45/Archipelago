@@ -513,7 +513,7 @@ storybook_pages = {
     "Twilight Travels - Page: First Floor": LocData(2000346232, "Community Rift: Twilight Travels", dlc_flags=HatDLC.death_wish),
     "Twilight Travels - Page: Double Dweller Wall": LocData(2000346225, "Community Rift: Twilight Travels", dlc_flags=HatDLC.death_wish, hookshot=True, required_hats=[HatType.DWELLER]),
     "Twilight Travels - Page: Dweller Room Pillar": LocData(2000346229, "Community Rift: Twilight Travels", dlc_flags=HatDLC.death_wish, hookshot=True, required_hats=[HatType.DWELLER]),
-    "Twilight Travels - Page: Pillar Near Bell Hook": LocData(2000346226, "Community Rift: Twilight Travels", dlc_flags=HatDLC.death_wish, hookshot=True, required_hats=[HatType.DWELLER]),
+    "Twilight Travels - Page: Pillar Near Bell Hook": LocData(2000346226, "Community Rift: Twilight Travels", dlc_flags=HatDLC.death_wish, hookshot=True),
     "Twilight Travels - Page: Below Waterfall": LocData(2000346227, "Community Rift: Twilight Travels", dlc_flags=HatDLC.death_wish, hookshot=True, required_hats=[HatType.DWELLER]),
     "Twilight Travels - Page: Below Ice Platform": LocData(2000346228, "Community Rift: Twilight Travels", dlc_flags=HatDLC.death_wish, hookshot=True, required_hats=[HatType.DWELLER]),
     "Twilight Travels - Page: Behind Cliff": LocData(2000346230, "Community Rift: Twilight Travels", dlc_flags=HatDLC.death_wish, hookshot=True, required_hats=[HatType.DWELLER]),
