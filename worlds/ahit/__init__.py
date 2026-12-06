@@ -1,7 +1,7 @@
 import worlds.ahit.Options
 from BaseClasses import Item, ItemClassification, Tutorial, Location, MultiWorld
 from .Items import item_table, create_item, relic_groups, act_contracts, create_itempool, get_shop_trap_name, \
-    calculate_yarn_costs, alps_hooks, junk_weights
+    calculate_yarn_costs, alps_hooks, junk_weights, dw_unlocks
 from .Regions import create_regions, randomize_act_entrances, chapter_act_info, create_events, get_shuffled_region
 from .Locations import location_table, contract_locations, is_location_valid, get_location_names, TASKSANITY_START_ID, \
     get_total_locations
@@ -51,8 +51,8 @@ class HatInTimeWorld(World):
     options_dataclass = AHITOptions
     options: AHITOptions
     item_name_groups = relic_groups
+    item_name_groups["Death Wish"] = set(dw_unlocks.keys())
     web = AWebInTime()
-
     def __init__(self, multiworld: "MultiWorld", player: int):
         super().__init__(multiworld, player)
         self.act_connections: Dict[str, str] = {}
