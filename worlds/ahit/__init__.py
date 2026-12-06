@@ -52,6 +52,8 @@ class HatInTimeWorld(World):
     options: AHITOptions
     item_name_groups = relic_groups
     item_name_groups["Death Wish"] = set(dw_unlocks.keys())
+    item_name_groups["Zipline"] = set(alps_hooks.keys())
+    item_name_groups["Contract"] = set(act_contracts.keys())
     web = AWebInTime()
     def __init__(self, multiworld: "MultiWorld", player: int):
         super().__init__(multiworld, player)
