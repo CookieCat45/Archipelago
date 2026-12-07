@@ -416,9 +416,16 @@ def modify_dw_rules(world: "HatInTimeWorld", name: str):
                 add_rule(location, lambda state: can_grab_objects(state, world))
 
     elif name == "Rift Collapse: Deep Sea":
-        if world.options.LogicDifficulty >= Difficulty.MODERATE:
-            set_rule(world.multiworld.get_location("Rift Collapse: Deep Sea - Rift Pon: 3rd Floor Dweller Tower Roof", world.player),
-                     lambda state: can_use_hookshot(state, world))
+        if world.options.ShuffleRiftPons >= ShuffleRiftPons.option_true_dw:
+            if world.options.LogicDifficulty >= Difficulty.MODERATE:
+                set_rule(world.multiworld.get_location("Rift Collapse: Deep Sea - Rift Pon: 3rd Floor Dweller Tower Roof", world.player),
+                         lambda state: can_use_hookshot(state, world))
+
+            if world.options.LogicDifficulty >= Difficulty.HARD:
+                set_rule(world.multiworld.get_location("Rift Collapse: Deep Sea - Rift Pon: 5th Floor Dweller Wall Jump", world.player),
+                         lambda state: can_use_hookshot(state, world))
+                set_rule(world.multiworld.get_location("Rift Collapse: Deep Sea - Rift Pon: 5th Floor Purple Dweller Tower", world.player),
+                         lambda state: can_use_hookshot(state, world))
 
     elif name == "Seal the Deal":
         if world.options.LockHomingAttack:
