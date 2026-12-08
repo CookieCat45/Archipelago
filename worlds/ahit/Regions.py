@@ -478,6 +478,7 @@ def create_tasksanity_locations(world: "HatInTimeWorld"):
 
 
 def randomize_act_entrances(world: "HatInTimeWorld"):
+    rift_dict: Dict[str, Region] = {}
     # Don't randomize if UT generation, but still need to connect the acts
     if world.ut_gen:
         for key in world.act_connections:
@@ -495,7 +496,6 @@ def randomize_act_entrances(world: "HatInTimeWorld"):
         world.random.shuffle(region_list)
         region_list.sort(key=sort_acts)
         candidate_list: List[Region] = region_list.copy()
-        rift_dict: Dict[str, Region] = {}
 
         # Check if Plando's are valid, if so, map them
         if world.options.ActPlando:

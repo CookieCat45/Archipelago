@@ -186,7 +186,7 @@ def create_dw_regions(world: "HatInTimeWorld"):
 
     if world.options.DWShuffle:
         # Already have dw_shuffle built if UT generation
-        if world.fake_gen:
+        if world.ut_gen:
             dw_shuffle = world.dw_shuffle
 
         else:
