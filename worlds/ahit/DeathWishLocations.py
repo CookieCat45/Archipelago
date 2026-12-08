@@ -153,7 +153,7 @@ def create_dw_regions(world: "HatInTimeWorld"):
         if name not in death_wishes.keys():
             raise Exception(f"Invalid Death Wish in option list for {world.multiworld.get_player_name(world.player)}: {name}")
 
-    # Don't need to bother with exclusions with UT, since it will ignore locations not in the multiworld
+    # Already have exclusion lists built if UT generation
     if not world.ut_gen:
         if world.options.DWExcludeAnnoyingContracts:
             for name in annoying_dws:
