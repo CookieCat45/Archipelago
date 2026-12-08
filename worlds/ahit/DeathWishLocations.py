@@ -153,29 +153,31 @@ def create_dw_regions(world: "HatInTimeWorld"):
         if name not in death_wishes.keys():
             raise Exception(f"Invalid Death Wish in option list for {world.multiworld.get_player_name(world.player)}: {name}")
 
-    if world.options.DWExcludeAnnoyingContracts:
-        for name in annoying_dws:
-            if name in world.options.GuaranteedDeathWishes.value:
-                continue
-            world.excluded_dws.append(name)
-
-    if world.options.DWAutoCompleteBonuses and not world.options.DWEnableBonus:
-        # Auto-complete bonuses, unless the player wants an exception
-        for name in death_wishes:
-            if name in world.options.DeathWishBonusExceptions.value:
-                continue
-            world.excluded_bonuses.append(name)
-
-    if world.options.DWExcludeAnnoyingBonuses:
-        for name in annoying_bonuses:
-            if name in world.options.DeathWishBonusExceptions.value:
-                continue
-            world.excluded_bonuses.append(name)
-
-    if world.options.DWExcludeCandles:
-        for name in dw_candles:
-            if name not in world.excluded_dws and name not in world.options.GuaranteedDeathWishes.value:
+    # Don't need to bother with exclusions with UT, since it will ignore locations not in the multiworld
+    if not world.ut_gen:
+        if world.options.DWExcludeAnnoyingContracts:
+            for name in annoying_dws:
+                if name in world.options.GuaranteedDeathWishes.value:
+                    continue
                 world.excluded_dws.append(name)
+
+        if world.options.DWAutoCompleteBonuses and not world.options.DWEnableBonus:
+            # Auto-complete bonuses, unless the player wants an exception
+            for name in death_wishes:
+                if name in world.options.DeathWishBonusExceptions.value:
+                    continue
+                world.excluded_bonuses.append(name)
+
+        if world.options.DWExcludeAnnoyingBonuses:
+            for name in annoying_bonuses:
+                if name in world.options.DeathWishBonusExceptions.value:
+                    continue
+                world.excluded_bonuses.append(name)
+
+        if world.options.DWExcludeCandles:
+            for name in dw_candles:
+                if name not in world.excluded_dws and name not in world.options.GuaranteedDeathWishes.value:
+                    world.excluded_dws.append(name)
 
     spaceship = world.multiworld.get_region("Spaceship", world.player)
     dw_map: Region = create_region(world, "Death Wish Map")
@@ -183,38 +185,44 @@ def create_dw_regions(world: "HatInTimeWorld"):
     add_rule(entrance, lambda state: state.has("Time Piece", world.player, world.options.DWTimePieceRequirement))
 
     if world.options.DWShuffle:
-        # Connect Death Wishes randomly to one another in a linear sequence
-        dw_list: List[str] = []
-        for name in death_wishes.keys():
-            # Don't shuffle excluded or invalid Death Wishes
-            if world.is_dw_excluded(name):
-                continue
+        # Already have dw_shuffle built if UT generation
+        if world.fake_gen:
+            dw_shuffle = world.dw_shuffle
 
-            if name in world.options.GuaranteedDeathWishes.value:
-                continue
+        else:
+            # Connect Death Wishes randomly to one another in a linear sequence
+            dw_list: List[str] = []
+            for name in death_wishes.keys():
+                # Don't shuffle excluded or invalid Death Wishes
+                if world.is_dw_excluded(name):
+                    continue
 
-            dw_list.append(name)
+                if name in world.options.GuaranteedDeathWishes.value:
+                    continue
 
-        world.random.shuffle(dw_list)
-        count = world.random.randint(world.options.DWShuffleCountMin.value, world.options.DWShuffleCountMax.value)
-        dw_shuffle: List[str] = []
-        guaranteed = deepcopy(world.options.GuaranteedDeathWishes.value)
-        world.random.shuffle(guaranteed)
-        total = min(len(dw_list), count)
-        for i in range(total):
-            if len(dw_shuffle) < len(guaranteed):
-                dw_shuffle.append(guaranteed[i])
-                continue
-            dw_shuffle.append(dw_list[i])
+                dw_list.append(name)
 
-        # Seal the Deal is always last if it's the goal
-        if world.options.EndGoal == EndGoal.option_seal_the_deal:
-            if "Seal the Deal" in dw_shuffle:
-                dw_shuffle.remove("Seal the Deal")
+            world.random.shuffle(dw_list)
+            count = world.random.randint(world.options.DWShuffleCountMin.value, world.options.DWShuffleCountMax.value)
+            dw_shuffle: List[str] = []
+            guaranteed = deepcopy(world.options.GuaranteedDeathWishes.value)
+            world.random.shuffle(guaranteed)
+            total = min(len(dw_list), count)
+            for i in range(total):
+                if len(dw_shuffle) < len(guaranteed):
+                    dw_shuffle.append(guaranteed[i])
+                    continue
+                dw_shuffle.append(dw_list[i])
 
-            dw_shuffle.append("Seal the Deal")
+            # Seal the Deal is always last if it's the goal
+            if world.options.EndGoal == EndGoal.option_seal_the_deal:
+                if "Seal the Deal" in dw_shuffle:
+                    dw_shuffle.remove("Seal the Deal")
 
-        world.dw_shuffle = dw_shuffle
+                dw_shuffle.append("Seal the Deal")
+
+            world.dw_shuffle = dw_shuffle
+
         prev_dw = dw_map
         for death_wish_name in dw_shuffle:
             dw = create_region(world, death_wish_name)
