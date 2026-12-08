@@ -185,7 +185,8 @@ class HatInTimeWorld(World):
                            "SeedNumber": str(self.multiworld.seed),  # For shop prices
                            "SeedName": self.multiworld.seed_name,
                            "TotalLocations": get_total_locations(self),
-                           "PlayerSlot": self.player}
+                           "PlayerSlot": self.player,
+                           "WorldVersion": self.world_version.as_simple_string()}
 
         if self.has_yarn():
             slot_data.setdefault("SprintYarnCost", self.hat_yarn_costs[HatType.SPRINT])

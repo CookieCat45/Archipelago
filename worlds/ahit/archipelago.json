@@ -1,5 +1,6 @@
 {
   "game": "A Hat in Time",
   "authors": ["CookieCat"],
-  "world_version": "26.12.05"
+  "minimum_ap_version": "0.6.0",
+  "world_version": "1.1.0"
 }

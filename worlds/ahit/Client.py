@@ -128,6 +128,13 @@ class AHITContext(CommonContext):
             # Same story as above
             json = args
             if "players" in json.keys():
+                for player in json["players"]:
+                    if player.slot == self.slot and player.team == self.team:
+                        if player.alias != "":
+                            # Send our own alias so the mod can update it easily
+                            json["my_alias"] = player.alias
+                        break
+
                 json["players"] = []
 
             self.server_msgs.append(encode(json))

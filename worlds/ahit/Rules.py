@@ -263,25 +263,30 @@ def set_rules(world: "HatInTimeWorld"):
         if data.paintings > 0 and world.options.ShuffleSubconPaintings:
             add_rule(loc, lambda state, paintings=data.paintings: has_paintings(state, world, paintings))
 
-        if data.hit_type != HitType.none and world.options.UmbrellaLogic:
-            if data.hit_type == HitType.umbrella:
+        hit_type = data.hit_type
+        if hit_type != HitType.none and world.options.UmbrellaLogic:
+            if hit_type == HitType.mafia and world.options.LogicDifficulty >= Difficulty.NORMAL:
+                # Mafia can be killed with just Umbrella if you disengage them repeatedly, but some players might not know this
+                hit_type = HitType.stompable_enemy
+
+            if hit_type == HitType.umbrella:
                 add_rule(loc, lambda state: state.has("Umbrella", world.player))
-            elif data.hit_type == HitType.umbrella_or_brewing:
+            elif hit_type == HitType.umbrella_or_brewing:
                 add_rule(loc, lambda state: state.has("Umbrella", world.player)
                          or can_use_hat(state, world, HatType.BREWING))
-            elif data.hit_type == HitType.dweller_bell:
+            elif hit_type == HitType.dweller_bell:
                 add_rule(loc, lambda state: state.has("Umbrella", world.player)
                          or can_use_hat(state, world, HatType.BREWING)
                          or can_use_hat(state, world, HatType.DWELLER))
-            elif data.hit_type == HitType.punchable or data.hit_type == HitType.stompable_enemy:
-                if ((data.hit_type == HitType.stompable_enemy or world.options.UmbrellaLogic)
+            elif hit_type == HitType.punchable or hit_type == HitType.stompable_enemy:
+                if ((hit_type == HitType.stompable_enemy or world.options.UmbrellaLogic)
                  and world.options.LockHomingAttack):
                     # any weapon required (rift balls can be punched with umbrella logic off)
                     add_rule(loc, lambda state: state.has("Umbrella", world.player)
                         or state.has("Homing Attack", world.player)
                         or can_use_hat(state, world, HatType.BREWING)
                         or can_use_hat(state, world, HatType.ICE))
-            elif data.hit_type == HitType.mafia and world.options.LockHomingAttack:
+            elif hit_type == HitType.mafia and world.options.LockHomingAttack:
                 add_rule(loc, lambda state: state.has("Homing Attack", world.player)
                           or can_use_hat(state, world, HatType.BREWING)
                           or can_use_hat(state, world, HatType.ICE)
@@ -404,6 +409,8 @@ def set_easy_rules(world: "HatInTimeWorld"):
     add_rule(world.multiworld.get_entrance("Telescope -> Time's End", world.player), lambda state: can_use_hat(state, world, HatType.ICE))
     set_rule(world.multiworld.get_location("Alpine Skyline - Mystifying Time Mesa: Zipline", world.player), lambda state: can_use_hat(state, world, HatType.TIME_STOP))
     set_rule(world.multiworld.get_location("Alpine Skyline - Mystifying Time Mesa: Gate Puzzle", world.player), lambda state: can_use_hat(state, world, HatType.TIME_STOP))
+    add_rule(world.multiworld.get_location("Act Completion (The Illness has Spread)", world.player),
+             lambda state: state.has("Umbrella", world.player) or can_use_hat(state, world, HatType.BREWING))
     locations = {**location_table, **snatcher_coins, **zero_jumps}
     for loc, data in locations.items():
         if data.paintings >= 3:

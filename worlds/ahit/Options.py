@@ -564,18 +564,18 @@ class DWShuffleCountMin(Range):
     """The minimum number of Death Wishes that can be in the Death Wish shuffle sequence.
     The final result is clamped at the number of non-excluded Death Wishes."""
     display_name = "Death Wish Shuffle Minimum Count"
-    range_start = 5
+    range_start = 1
     range_end = 38
-    default = 18
+    default = 15
 
 
 class DWShuffleCountMax(Range):
     """The maximum number of Death Wishes that can be in the Death Wish shuffle sequence.
     The final result is clamped at the number of non-excluded Death Wishes."""
     display_name = "Death Wish Shuffle Maximum Count"
-    range_start = 5
+    range_start = 1
     range_end = 38
-    default = 25
+    default = 20
 
 
 class LockDeathWishes(Choice):
