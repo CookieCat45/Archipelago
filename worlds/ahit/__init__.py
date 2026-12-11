@@ -487,8 +487,3 @@ class HatInTimeWorld(World):
             return 114
 
         return 111
-
-    @staticmethod
-    def interpret_slot_data(slot_data: dict[str, Any]) -> dict[str, Any]:
-        # Trigger a regen in UT instead of attempting tracker gen with local yaml
-        return slot_data
