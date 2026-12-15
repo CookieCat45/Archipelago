@@ -1,9 +1,9 @@
 from dataclasses import dataclass
-from Options import PerGameCommonOptions, StartInventoryPool, Range, OptionList, Choice
+from Options import PerGameCommonOptions, StartInventoryPool, Range, OptionList, Choice, Toggle
 
 class RobotPartsRequirement(Range):
     """The amount of Robot Parts that need to be found to complete your goal, in percentage of the total."""
-    range_start = 5
+    range_start = 10
     range_end = 100
     default = 90
 
@@ -12,7 +12,7 @@ class RobotPartsCount(Range):
     """The total amount of Robot Parts in the item pool."""
     range_start = 10
     range_end = 100
-    default = 50
+    default = 30
 
 
 class Goal(Choice):
@@ -23,6 +23,15 @@ class Goal(Choice):
     option_robotfactory_parts = 1
     option_gravestone_parts = 2
     default = 1
+
+
+class MinimumGoalDifficulty(Choice):
+    """If Goal is set to an option besides robot_parts, the minimum required difficulty to trigger goal completion."""
+    option_scrap = 0
+    option_iron = 1
+    option_steel = 2
+    option_titanium = 3
+    default = 0
 
 
 class MapWhitelist(OptionList):
@@ -58,6 +67,19 @@ class MapCheckSpawnCount(Range):
     range_start = 5
     range_end = 50
     default = 8
+
+
+class RefreshItemsOnNewRun(Toggle):
+    """If enabled, any inventory items sent to you by the Archipelago server will be given to you each time you start a new run."""
+
+
+class RefreshItemsDifficultyIncrease(Range):
+    """If greater than 0, each item received from the Archipelago server will increase the difficulty immediately at the start of the run
+    based on the number of items you were given. The increase in difficulty depends on this option's value.
+    This option does nothing if RefreshItemsOnNewRun is disabled."""
+    range_start = 0
+    range_end = 10
+    default = 0
 
 
 class NormalItemWeight(Range):
@@ -107,9 +129,12 @@ class RF2Options(PerGameCommonOptions):
     RobotPartsCount: RobotPartsCount
     RobotPartsRequirement: RobotPartsRequirement
     Goal: Goal
+    MinimumGoalDifficulty: MinimumGoalDifficulty
     MapWhitelist: MapWhitelist
     MapCheckTotal: MapCheckTotal
     MapCheckSpawnCount: MapCheckSpawnCount
+    RefreshItemsOnNewRun: RefreshItemsOnNewRun
+    RefreshItemsDifficultyIncrease: RefreshItemsDifficultyIncrease
     NormalItemWeight: NormalItemWeight
     GenuineItemWeight: GenuineItemWeight
     UnusualItemWeight: UnusualItemWeight
