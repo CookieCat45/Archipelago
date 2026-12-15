@@ -85,7 +85,8 @@ class AHITContext(CommonContext):
 
     def on_print_json(self, args: dict):
         text = self.gamejsontotext(deepcopy(args["data"]))
-        msg = {"cmd": "PrintJSON", "data": [{"text": text}], "type": "Chat"}
+        msg = {"cmd": "PrintJSON", "data": [{"text": text}],
+               "type": args.get("type", ""), "receiving": args.get("receiving", ""), "item": args.get("item", ""), "found": args.get("found", "")}
         self.server_msgs.append(encode([msg]))
 
         if self.ui:
