@@ -35,9 +35,9 @@ class AHITCommandProcessor(ClientCommandProcessor):
 
 
 class AHITContext(CommonContext):
-    # remove tracker tag if UT loaded
+    # remove UT tags if UT loaded
     if tracker_loaded:
-        tags: ClassVar = {"AP"} # TODO: Verify tags AHIT normally sets and where/when Deathlink is set
+        tags: ClassVar = {}
     command_processor = AHITCommandProcessor
     game = "A Hat in Time"
 
