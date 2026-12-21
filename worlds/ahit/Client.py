@@ -37,7 +37,7 @@ class AHITCommandProcessor(ClientCommandProcessor):
 class AHITContext(CommonContext):
     # remove UT tags if UT loaded
     if tracker_loaded:
-        tags: ClassVar = {}
+        tags = {"AP"}
     command_processor = AHITCommandProcessor
     game = "A Hat in Time"
 
