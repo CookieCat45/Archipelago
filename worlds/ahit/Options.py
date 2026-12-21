@@ -116,11 +116,13 @@ class EndGoal(Choice):
 class ActRandomizer(Choice):
     """If enabled, shuffle the game's Acts between each other.
     Light will cause Time Rifts to only be shuffled amongst each other,
-    and Blue Time Rifts and Purple Time Rifts to be shuffled separately."""
+    and Blue Time Rifts and Purple Time Rifts to be shuffled separately.
+    Light Purple is the same as Light, but only Purple Time Rifts are shuffled amongst each other."""
     display_name = "Shuffle Acts"
     option_false = 0
     option_light = 1
     option_insanity = 2
+    option_light_purple = 3
     default = 1
 
 

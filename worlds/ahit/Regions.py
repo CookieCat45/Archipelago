@@ -670,18 +670,19 @@ def is_valid_act_combo(world: "HatInTimeWorld", entrance_act: Region,
 
     # Ignore certain rules that aren't to prevent impossible combos. This is needed for ActPlando.
     if not ignore_certain_rules:
-        if world.options.ActRandomizer == ActRandomizer.option_light and not ignore_certain_rules:
-            # Don't map Time Rifts to normal acts
-            if "Time Rift" in entrance_act.name and "Time Rift" not in exit_act.name:
-                return False
+        if world.options.ActRandomizer == ActRandomizer.option_light or world.options.ActRandomizer == ActRandomizer.option_light_purple:
+            if world.options.ActRandomizer == ActRandomizer.option_light:
+                # Don't map Time Rifts to normal acts
+                if "Time Rift" in entrance_act.name and "Time Rift" not in exit_act.name:
+                    return False
 
-            # Don't map normal acts to Time Rifts
-            if "Time Rift" not in entrance_act.name and "Time Rift" in exit_act.name:
-                return False
+                # Don't map normal acts to Time Rifts
+                if "Time Rift" not in entrance_act.name and "Time Rift" in exit_act.name:
+                    return False
 
             # Separate purple rifts
             if entrance_act.name in purple_time_rifts and exit_act.name not in purple_time_rifts \
-                    or entrance_act.name not in purple_time_rifts and exit_act.name in purple_time_rifts:
+             or entrance_act.name not in purple_time_rifts and exit_act.name in purple_time_rifts:
                 return False
 
         if world.options.FinaleShuffle and entrance_act.name in chapter_finales:
@@ -718,6 +719,8 @@ def is_valid_first_act(world: "HatInTimeWorld", act: Region) -> bool:
         return False
 
     if world.options.ActRandomizer == ActRandomizer.option_light and "Time Rift" in act.name:
+        return False
+    if world.options.ActRandomizer == ActRandomizer.option_light_purple and act.name in purple_time_rifts:
         return False
 
     # If there's only a single level in the starting chapter, only allow Mafia Town or Subcon Forest levels
