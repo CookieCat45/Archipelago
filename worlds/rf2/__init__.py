@@ -1,6 +1,6 @@
 from typing import Mapping, Any
 
-from BaseClasses import Region, Entrance, Location, MultiWorld, Item, ItemClassification
+from BaseClasses import MultiWorld
 from ..AutoWorld import World
 from .Options import RF2Options
 from .Items import create_items, create_item
@@ -19,21 +19,28 @@ class RF2World(World):
 
     def __init__(self, multiworld: MultiWorld, player: int):
         super().__init__(multiworld, player)
-        item_data: dict
-        map_locations: dict
-        required_parts: int
+        self.item_data = {}
+        self.map_locations = {}
+        self.required_parts = 0
+        self.total_locations = 0
 
     def create_regions(self):
         create_regions(self)
 
     def create_items(self):
         create_items(self)
+        # force a datapackage update because we create stuff dynamically
+        from .. import network_data_package
+        network_data_package["games"]["Risk Fortress 2"] = self.get_data_package_data()
 
     def set_rules(self):
         set_rules(self)
 
     def create_item(self, name: str):
         return create_item(self, name)
+
+    def get_filler_item_name(self) -> str:
+        return "Normal Item"
 
     def fill_slot_data(self) -> Mapping[str, Any]:
         slot_data = {

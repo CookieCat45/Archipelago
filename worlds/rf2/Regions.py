@@ -1,4 +1,4 @@
-from BaseClasses import Region, Entrance, Location, MultiWorld, Item, ItemClassification
+from BaseClasses import Region, Location
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -9,14 +9,24 @@ def create_regions(world: "RF2World"):
     for name in world.options.MapWhitelist.value:
         region = create_region_and_connect(world, name, f"Menu -> {name}", menu)
         world.map_locations[name] = []
-        for i in range(world.options.MapCheckTotal):
-            code = world.total_locations+1 + (world.player * 10000)
-            loc_name = f"{name} - Crate Item {i+1}"
+        total_checks = world.options.MapCheckTotal
+        if name in world.options.MapCheckPlando.value.keys():
+            total_checks = world.options.MapCheckPlando.value[name]
+
+        for i in range(total_checks):
+            loc_name = f"{name} - Crate Item {i + 1}"
+            code = world.total_locations + 1
+            if loc_name in world.location_name_to_id.keys():
+                code = world.location_name_to_id[loc_name]
+            else:
+                code += world.player * 10000
+
             location = Location(world.player, loc_name, code, region)
             location.game = "Risk Fortress 2"
             region.locations.append(location)
             world.location_name_to_id[loc_name] = code
             world.map_locations[name].append(code)
+            world.total_locations += 1
 
 
 def create_region(world: "RF2World", name: str) -> Region:
