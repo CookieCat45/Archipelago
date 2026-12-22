@@ -436,7 +436,12 @@ def set_moderate_rules(world: "HatInTimeWorld"):
     # The other old man by the steel beams is possible, but it's so tedious to do that it's not even worth
     # putting in logic at all.
     set_rule(world.multiworld.get_location("Mafia Town - Old Man (Seaside Spaghetti)", world.player),
-             lambda state: True)
+             lambda state: state.can_reach("Welcome to Mafia Town", "Region", world.player)
+                           or state.can_reach("Barrel Battle", "Region", world.player)
+                           or state.can_reach("Cheating the Race", "Region", world.player)
+                           or state.can_reach("The Golden Vault", "Region", world.player)
+                           or state.can_reach("Down with the Mafia!", "Region", world.player))
+
     set_rule(world.multiworld.get_location("Act Completion (Welcome to Mafia Town)", world.player),
              lambda state: True)
 
