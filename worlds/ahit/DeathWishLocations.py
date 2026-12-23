@@ -207,12 +207,12 @@ def create_dw_regions(world: "HatInTimeWorld"):
             dw_shuffle: List[str] = []
             guaranteed = deepcopy(world.options.GuaranteedDeathWishes.value)
             world.random.shuffle(guaranteed)
-            total = min(len(dw_list), count)
+            total = min(len(dw_list) + len(guaranteed), count)
             for i in range(total):
-                if len(dw_shuffle) < len(guaranteed):
+                if i < len(guaranteed):
                     dw_shuffle.append(guaranteed[i])
                     continue
-                dw_shuffle.append(dw_list[i])
+                dw_shuffle.append(dw_list[i - len(guaranteed)])
 
             # Seal the Deal is always last if it's the goal
             if world.options.EndGoal == EndGoal.option_seal_the_deal:
