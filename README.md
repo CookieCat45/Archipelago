@@ -20,12 +20,10 @@ Currently, the following games are supported:
 * Meritous
 * Super Metroid/Link to the Past combo randomizer (SMZ3)
 * ChecksFinder
-* ArchipIDLE
 * Hollow Knight
 * The Witness
 * Sonic Adventure 2: Battle
 * Starcraft 2
-* Donkey Kong Country 3
 * Dark Souls 3
 * Super Mario World
 * Pokémon Red and Blue
@@ -43,7 +41,6 @@ Currently, the following games are supported:
 * Adventure
 * DLC Quest
 * Noita
-* Undertale
 * Bumper Stickers
 * Mega Man Battle Network 3: Blue Version
 * Muse Dash
@@ -66,7 +63,6 @@ Currently, the following games are supported:
 * Bomb Rush Cyberfunk
 * Aquaria
 * Yu-Gi-Oh! Ultimate Masters: World Championship Tournament 2006
-* A Hat in Time
 * Old School Runescape
 * Kingdom Hearts 1
 * Mega Man 2
@@ -82,6 +78,12 @@ Currently, the following games are supported:
 * shapez
 * Paint
 * Celeste (Open World)
+* Choo-Choo Charles
+* APQuest
+* Satisfactory
+* EarthBound
+* Mega Man 3
+* Gauntlet Legends
 
 For setup and instructions check out our [tutorials page](https://archipelago.gg/tutorial/).
 Downloads can be found at [Releases](https://github.com/ArchipelagoMW/Archipelago/releases), including compiled
