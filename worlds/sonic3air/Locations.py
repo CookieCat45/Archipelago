@@ -164,9 +164,9 @@ giant_rings = {
         LocData(1346372416, "Sandopolis Zone: Act 2", char_whitelist=["Sonic", "Tails"]),
 
     "Lava Reef Zone: Act 1 - Giant Ring (Sonic/Tails Route, After Drill Robot, Left of Elevator)":
-        LocData(289408700, "Lava Reef Zone: Act 1", char_whitelist=["Sonic", "Tails"]),
+        LocData(289408700, "Lava Reef Zone: Act 1", char_whitelist=["Sonic", "Tails", "Knuckles"]),
     "Lava Reef Zone: Act 1 - Giant Ring (Sonic/Tails Route, Right of Falling Spikes Platform)":
-        LocData(381683136, "Lava Reef Zone: Act 1", char_whitelist=["Sonic", "Tails"]),
+        LocData(381683136, "Lava Reef Zone: Act 1", char_whitelist=["Sonic", "Tails", "Knuckles"]),
     "Lava Reef Zone: Act 1 - Giant Ring (Above Checkpoint with Rings, Requires Tails)":
         LocData(440402492, "Lava Reef Zone: Act 1", char_whitelist=["Tails", "Sonic & Tails"]),
 

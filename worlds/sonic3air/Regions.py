@@ -136,6 +136,10 @@ def create_region(world: "Sonic3AIRWorld", name: str) -> Region:
         if len(data.char_whitelist) > 0:
             exists = False
             for char in data.char_whitelist:
+                if char == "Tails" and world.options.KnucklesStoryMode == KnucklesStoryMode.option_exclusive_tails:
+                    # Can't play Tails alone in this mode
+                    continue
+
                 if world.does_char_exist(char):
                     exists = True
                     break
