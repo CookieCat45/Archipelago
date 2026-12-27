@@ -398,7 +398,13 @@ class HatInTimeWorld(World):
             spoiler_handle.write("Hat Cost: %s: %i\n" % (hat, self.hat_yarn_costs[hat]))
 
         if len(self.dw_shuffle) > 0:
-            spoiler_handle.write(f"Available Death Wishes: {self.dw_shuffle}\n")
+            spoiler_handle.write(f"Available Death Wishes: {self.dw_shuffle}\n\n")
+
+        if len(self.excluded_dws) > 0:
+            spoiler_handle.write(f"Excluded Death Wishes: {self.excluded_dws}\n\n")
+
+        if len(self.excluded_bonuses) > 0:
+            spoiler_handle.write(f"Excluded Death Wish Bonuses: {self.excluded_bonuses}\n\n")
 
     def collect(self, state: "CollectionState", item: "Item") -> bool:
         old_count: int = state.count(item.name, self.player)

@@ -188,7 +188,6 @@ def create_dw_regions(world: "HatInTimeWorld"):
         # Already have dw_shuffle built if UT generation
         if world.ut_gen:
             dw_shuffle = world.dw_shuffle
-
         else:
             # Connect Death Wishes randomly to one another in a linear sequence
             dw_list: List[str] = []
@@ -204,15 +203,11 @@ def create_dw_regions(world: "HatInTimeWorld"):
 
             world.random.shuffle(dw_list)
             count = world.random.randint(world.options.DWShuffleCountMin.value, world.options.DWShuffleCountMax.value)
-            dw_shuffle: List[str] = []
             guaranteed = deepcopy(world.options.GuaranteedDeathWishes.value)
             world.random.shuffle(guaranteed)
-            total = min(len(dw_list), count)
-            for i in range(total):
-                if len(dw_shuffle) < len(guaranteed):
-                    dw_shuffle.append(guaranteed[i])
-                    continue
-                dw_shuffle.append(dw_list[i])
+            total = min(len(dw_list)+len(guaranteed), count)
+            dw_shuffle: List[str] = guaranteed + dw_list
+            dw_shuffle = dw_shuffle[:total]
 
             # Seal the Deal is always last if it's the goal
             if world.options.EndGoal == EndGoal.option_seal_the_deal:
