@@ -77,10 +77,6 @@ def create_itempool(world: "HatInTimeWorld") -> List[Item]:
             elif name == "No Bonk Badge" and world.is_dw():
                 item_type = ItemClassification.progression
 
-        # some death wish bonuses require one hit hero + hookshot
-        if world.is_dw() and name == "Badge Pin" and not world.is_dw_only():
-            item_type = ItemClassification.progression
-
         if name in act_contracts.keys() and not world.options.ShuffleActContracts:
             continue
 
@@ -279,7 +275,7 @@ ahit_items = {
     "Parade Trap": ItemData(2000300041, ItemClassification.trap),
 
     # Other
-    "Badge Pin": ItemData(2000300043, ItemClassification.useful),
+    "Badge Pin": ItemData(2000300043, ItemClassification.progression),
     "Umbrella": ItemData(2000300033, ItemClassification.progression),
     "Progressive Painting Unlock": ItemData(2000300003, ItemClassification.progression),
     "Homing Attack": ItemData(2000300054, ItemClassification.progression),
