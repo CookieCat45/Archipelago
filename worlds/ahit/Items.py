@@ -66,16 +66,8 @@ def create_itempool(world: "HatInTimeWorld") -> List[Item]:
             continue
 
         if world.is_dw_only():
-            if name == "Item Magnet Badge":
-                item_type = ItemClassification.useful
-            elif item_type & ItemClassification.progression and name not in dw_unlocks:
+            if item_type & ItemClassification.progression and name not in dw_unlocks:
                 continue
-        else:
-            if name == "Scooter Badge":
-                if world.options.CTRLogic == CTRLogic.option_scooter or get_difficulty(world) >= Difficulty.MODERATE:
-                    item_type = ItemClassification.progression
-            elif name == "No Bonk Badge" and world.is_dw():
-                item_type = ItemClassification.progression
 
         if name in act_contracts.keys() and not world.options.ShuffleActContracts:
             continue
@@ -235,9 +227,9 @@ ahit_items = {
     "Hover Badge": ItemData(2000300026, ItemClassification.useful),
     "Hookshot Badge": ItemData(2000300027, ItemClassification.progression),
     "Item Magnet Badge": ItemData(2000300028, ItemClassification.progression),
-    "No Bonk Badge": ItemData(2000300029, ItemClassification.useful),
+    "No Bonk Badge": ItemData(2000300029, ItemClassification.progression),
     "Compass Badge": ItemData(2000300030, ItemClassification.useful),
-    "Scooter Badge": ItemData(2000300031, ItemClassification.useful),
+    "Scooter Badge": ItemData(2000300031, ItemClassification.progression),
     "One-Hit Hero Badge": ItemData(2000300038, ItemClassification.progression, HatDLC.death_wish),
     "Camera Badge": ItemData(2000300042, ItemClassification.progression, HatDLC.death_wish),
 
