@@ -181,8 +181,11 @@ def create_region(world: "Sonic3AIRWorld", name: str) -> Region:
             if "Knuckles & Tails" not in data.char_whitelist and "Knuckles" in data.char_whitelist:
                 world.location_char_whitelists[data.id].append(world.char_name_to_id("Knuckles & Tails"))
 
-        if len(data.required_items) > 0:
-            world.location_required_items[data.id] = data.required_items
+        required_items = []
+        for item in data.required_items:
+            required_items.append(world.location_name_to_id[item])
+        if len(required_items) > 0:
+            world.location_required_items[data.id] = required_items
 
     world.multiworld.regions.append(reg)
     return reg
