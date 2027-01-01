@@ -306,8 +306,6 @@ def set_rules(world: "HatInTimeWorld"):
         add_rule(alpine_entrance, lambda state: can_use_hookshot(state, world))
         if world.options.UmbrellaLogic:
             add_rule(alpine_entrance, lambda state: state.has("Umbrella", world.player))
-    else:
-        print("TEST")
 
     if zipline_logic(world):
         add_rule(world.multiworld.get_entrance("-> The Birdhouse", world.player),
