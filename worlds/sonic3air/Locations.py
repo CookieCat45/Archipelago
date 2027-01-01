@@ -403,6 +403,11 @@ location_table = {
     #**sign_monitors
 }
 
+compass_locs = [
+    *giant_rings,
+    *monitors,
+]
+
 def get_total_locations(world: "Sonic3AIRWorld") -> int:
     count = 0
     for reg in world.multiworld.regions:

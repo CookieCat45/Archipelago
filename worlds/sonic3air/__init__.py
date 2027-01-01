@@ -3,7 +3,7 @@ from BaseClasses import Item, Tutorial, ItemClassification, MultiWorld
 from Options import Option
 from .Options import Sonic3AIROptions, KnucklesStoryMode, KnucklesGoal, ZoneUnlockMode, Goal, adjust_options
 from .Regions import init_regions
-from .Locations import get_location_names
+from .Locations import get_location_names, compass_locs
 from .Items import fill_itempool, create_item, item_table, get_random_junk
 from .Rules import init_rules
 from ..AutoWorld import World, WebWorld
@@ -78,7 +78,16 @@ class Sonic3AIRWorld(World):
             "SpecialStageSphereChecksLimit": self.options.SpecialStageSphereChecksLimit.value,
             "SpecialStageRingChecksLimit": self.options.SpecialStageRingChecksLimit.value,
             "starting_zone": self.starting_zone,
+            "exclude_locations": [],
         }
+
+        for loc in self.options.exclude_locations.value:
+            if loc not in compass_locs:
+                continue
+
+            loc_id = self.location_name_to_id.get(loc, None)
+            if loc_id is not None:
+                slot_data["exclude_locations"].append(loc_id)
 
         return slot_data
 
