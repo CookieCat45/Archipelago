@@ -297,8 +297,8 @@ monitors = {
     "Marble Garden Zone: Act 1 - Monitor (Lone Ledge #1)": LocData(561008163, "Marble Garden Zone: Act 1"),
     "Marble Garden Zone: Act 1 - Monitor (Lone Ledge #2)": LocData(558911011, "Marble Garden Zone: Act 1"),
     "Marble Garden Zone: Act 1 - Monitor (Lone Platform #3)": LocData(611339813, "Marble Garden Zone: Act 1"),
-    "Marble Garden Zone: Act 1 - Monitor (Secret Cave #1)": LocData(269766179, "Marble Garden Zone: Act 1", char_whitelist=["Tails", "Knuckles & Tails"]),
-    "Marble Garden Zone: Act 1 - Monitor (Secret Cave #2)": LocData(271666726, "Marble Garden Zone: Act 1", char_whitelist=["Tails", "Knuckles & Tails"]),
+    "Marble Garden Zone: Act 1 - Monitor (Secret Cave #1)": LocData(269766179, "Marble Garden Zone: Act 1", char_whitelist=["Tails", "Sonic & Tails", "Knuckles & Tails"]),
+    "Marble Garden Zone: Act 1 - Monitor (Secret Cave #2)": LocData(271666726, "Marble Garden Zone: Act 1", char_whitelist=["Tails", "Sonic & Tails", "Knuckles & Tails"]),
 
     "Marble Garden Zone: Act 2 - Monitor (Top Path, Next to Spike Ball)": LocData(17845795, "Marble Garden Zone: Act 2", char_whitelist=["Tails","Sonic & Tails","Knuckles & Tails"]),
     "Marble Garden Zone: Act 2 - Monitor (Top Area Ledge #1)": LocData(183520803, "Marble Garden Zone: Act 2"),
