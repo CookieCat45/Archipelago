@@ -31,8 +31,8 @@ giant_rings = {
         LocData(247467196, "Marble Garden Zone: Act 1", flags=LogicFlags.WALL_SMASH),
     "Marble Garden Zone: Act 1 - Giant Ring (Top Path, Left Pointing Sign on Ledge)":
         LocData(113248572, "Marble Garden Zone: Act 1"),
-    "Marble Garden Zone: Act 1 - Giant Ring (Top Path, Behind Extra Life, Requires Tails)":
-        LocData(222300092, "Marble Garden Zone: Act 1", char_whitelist=["Tails", "Sonic & Tails", "Knuckles & Tails"]),
+    "Marble Garden Zone: Act 1 - Giant Ring (Top Path, Behind Extra Life)":
+        LocData(222300092, "Marble Garden Zone: Act 1"),
     "Marble Garden Zone: Act 1 - Giant Ring (Top Path, Behind Breakable Wall)":
         LocData(264243772, "Marble Garden Zone: Act 1", flags=LogicFlags.WALL_SMASH),
     "Marble Garden Zone: Act 1 - Giant Ring (Left of Right Arrow Sign on Ledge)":
@@ -44,7 +44,7 @@ giant_rings = {
     "Marble Garden Zone: Act 1 - Giant Ring (Above Red Spring Slope)":
         LocData(448791740, "Marble Garden Zone: Act 1"),
 
-    "Marble Garden Zone: Act 2 - Giant Ring (Top Area, Requires Tails)":
+    "Marble Garden Zone: Act 2 - Giant Ring (Top Area)":
         LocData(138413248, "Marble Garden Zone: Act 2", char_whitelist=["Tails", "Sonic & Tails", "Knuckles & Tails"]),
     "Marble Garden Zone: Act 2 - Giant Ring (Bottom Area, Past Spike Crusher)":
         LocData(356518208, "Marble Garden Zone: Act 2"),
@@ -145,13 +145,13 @@ giant_rings = {
         LocData(423626160, "Sandopolis Zone: Act 1"),
     "Sandopolis Zone: Act 1 - Giant Ring (Below Sand Slide, Above Sand Pit)":
         LocData(473958576, "Sandopolis Zone: Act 1"),
-    "Sandopolis Zone: Act 1 - Giant Ring (Upper Area, Requires Tails)":
+    "Sandopolis Zone: Act 1 - Giant Ring (Upper Area)":
         LocData(624951600, "Sandopolis Zone: Act 1", char_whitelist=["Tails", "Sonic & Tails", "Knuckles & Tails"]),
     "Sandopolis Zone: Act 1 - Giant Ring (Behind Moving Spike Pillar)":
         LocData(683672880, "Sandopolis Zone: Act 1"),
     "Sandopolis Zone: Act 1 - Giant Ring (Near Protruding Spikes)":
         LocData(931137504, "Sandopolis Zone: Act 1"),
-    "Sandopolis Zone: Act 1 - Giant Ring (Near End, Inside Pillar, Knuckles Only)":
+    "Sandopolis Zone: Act 1 - Giant Ring (Near End, Inside Pillar)":
         LocData(1042285568, "Sandopolis Zone: Act 1", char_whitelist=["Knuckles"]),
 
     "Sandopolis Zone: Act 2 - Giant Ring (Knuckles Alternate Route #1)":
@@ -167,7 +167,7 @@ giant_rings = {
         LocData(289408700, "Lava Reef Zone: Act 1", char_whitelist=["Sonic", "Tails", "Knuckles"]),
     "Lava Reef Zone: Act 1 - Giant Ring (Sonic/Tails Route, Right of Falling Spikes Platform)":
         LocData(381683136, "Lava Reef Zone: Act 1", char_whitelist=["Sonic", "Tails", "Knuckles"]),
-    "Lava Reef Zone: Act 1 - Giant Ring (Above Checkpoint with Rings, Requires Tails)":
+    "Lava Reef Zone: Act 1 - Giant Ring (Above Checkpoint with Rings)":
         LocData(440402492, "Lava Reef Zone: Act 1", char_whitelist=["Tails", "Sonic & Tails"]),
 
     "Lava Reef Zone: Act 2 - Giant Ring (Knuckles Route, Left of Spike Platform Conveyor)":
@@ -196,9 +196,9 @@ monitors = {
     "Angel Island Zone: Act 1 - Monitor (Below Pushable Rock #3)": LocData(685506563, "Angel Island Zone: Act 1"),
     "Angel Island Zone: Act 1 - Monitor (Left of Big Tree, Top of Loop)": LocData(725090307, "Angel Island Zone: Act 1"),
     "Angel Island Zone: Act 1 - Monitor (Big Tree Branch)": LocData(745537537, "Angel Island Zone: Act 1"),
-    "Angel Island Zone: Act 1 - Monitor (Burning Area - Above Waterfall, Requires Tails #1)": LocData(84934659, "Angel Island Zone: Act 1",
+    "Angel Island Zone: Act 1 - Monitor (Burning Area - Above Waterfall #1)": LocData(84934659, "Angel Island Zone: Act 1",
                                                                                                        char_whitelist=["Tails", "Sonic & Tails", "Knuckles & Tails"]),
-    "Angel Island Zone: Act 1 - Monitor (Burning Area - Above Waterfall, Requires Tails #2)": LocData(135331848, "Angel Island Zone: Act 1",
+    "Angel Island Zone: Act 1 - Monitor (Burning Area - Above Waterfall #2)": LocData(135331848, "Angel Island Zone: Act 1",
                                                                                                       char_whitelist=["Tails","Sonic & Tails","Knuckles & Tails"]),
     "Angel Island Zone: Act 1 - Monitor (Burning Area - Top of Loop with Platform)": LocData(213385222, "Angel Island Zone: Act 1"),
     "Angel Island Zone: Act 1 - Monitor (Burning Area - Sonic/Tails Route, Before Boss)": LocData(231735301, "Angel Island Zone: Act 1",
@@ -225,6 +225,51 @@ monitors = {
     "Angel Island Zone: Act 2 - Monitor (Sonic/Tails Route, Left of Giant Waterfall #3)": LocData(832831491, "Angel Island Zone: Act 2", char_whitelist=["Sonic", "Tails", "Knuckles & Tails"]),
     "Angel Island Zone: Act 2 - Monitor (Sonic/Tails Route, Top of Tree)": LocData(918880261, "Angel Island Zone: Act 2", char_whitelist=["Sonic", "Tails", "Knuckles & Tails"]),
 
+    "Hydrocity Zone: Act 1 - Monitor (Beginning Area)": LocData(57681683, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Beginning Area Left Side)": LocData(19408659, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (After Flood Wall #1)": LocData(179250963, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (After Flood Wall #2)": LocData(177153816, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (After Flood Wall #3)": LocData(277882643, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (After Flood Wall #4)": LocData(303179539, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Behind Wall Underwater #1)": LocData(350234391, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Top of Loop #1)": LocData(312485655, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Top of Loop #2)": LocData(314582803, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Top Area, Below Slope)": LocData(330311441, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Top Area, Dead End #1)": LocData(271591187, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Top Area, Dead End #2)": LocData(269494038, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Top of Loop, Next to Slope)": LocData(497231638, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Top of Loop, Waterfall #1)": LocData(720381715, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Top of Loop, Waterfall #2)": LocData(722478865, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Behind Wall Underwater #2)": LocData(736110353, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Behind Wall, Above Water)": LocData(765208339, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Below 2nd Giant Ring)": LocData(837822227, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Underwater, Below 2nd Giant Ring #1)": LocData(825173783, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Underwater, Below 2nd Giant Ring #2)": LocData(823142163, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Behind Wall Underwater #3)": LocData(895493907, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Behind Wall, Before Boss)": LocData(765208339, "Hydrocity Zone: Act 1"),
+    "Hydrocity Zone: Act 1 - Monitor (Above Loop, Before Boss)": LocData(838870808, "Hydrocity Zone: Act 1", char_whitelist=["Sonic & Tails", "Tails", "Knuckles"]),
+
+    "Hydrocity Zone: Act 2 - Monitor (Moving Wall Trap)": LocData(166668049, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Near Snake Blocks #1)": LocData(437266195, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Behind Wall #1)": LocData(471869201, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Top of Spikes #1)": LocData(303048472, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Next to Spikes)": LocData(497035025, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Behind Wall Underwater)": LocData(559949587, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Behind Wall #2)": LocData(505423640, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Above Loop w/Slide)": LocData(543172375, "Hydrocity Zone: Act 2", char_whitelist=["Sonic & Tails", "Tails", "Knuckles"]),
+    "Hydrocity Zone: Act 2 - Monitor (Next to Fans)": LocData(697313048, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Above Fans)": LocData(688924435, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Behind Wall #3)": LocData(853550872, "Hydrocity Zone: Act 2", char_whitelist=["Sonic & Tails", "Tails", "Knuckles & Tails"]),
+    "Hydrocity Zone: Act 2 - Monitor (Top of Spikes #2)": LocData(747644690, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Above Loop, Below Slide)": LocData(813704979, "Hydrocity Zone: Act 2", char_whitelist=["Sonic & Tails", "Tails", "Knuckles & Tails"]),
+    "Hydrocity Zone: Act 2 - Monitor (Above Underwater Snake Blocks #1)": LocData(875570963, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Above Underwater Snake Blocks #2)": LocData(873473809, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Below Underwater Snake Blocks)": LocData(913319703, "Hydrocity Zone: Act 2"),
+    "Hydrocity Zone: Act 2 - Monitor (Tall Ledge #1)": LocData(288368407, "Hydrocity Zone: Act 2", char_whitelist=["Tails", "Knuckles"]),
+    "Hydrocity Zone: Act 2 - Monitor (Tall Ledge #2)": LocData(286271251, "Hydrocity Zone: Act 2", char_whitelist=["Tails", "Knuckles"]),
+    "Hydrocity Zone: Act 2 - Monitor (Tall Ledge #3)": LocData(284174099, "Hydrocity Zone: Act 2", char_whitelist=["Tails", "Knuckles"]),
+    "Hydrocity Zone: Act 2 - Monitor (Tall Ledge #4)": LocData(282076947, "Hydrocity Zone: Act 2", char_whitelist=["Tails", "Knuckles"]),
+
     "Marble Garden Zone: Act 1 - Monitor (First Area, After Slope)": LocData(120606243, "Marble Garden Zone: Act 1"),
     "Marble Garden Zone: Act 1 - Monitor (First Area, Behind Wall)": LocData(138432038, "Marble Garden Zone: Act 1"),
     "Marble Garden Zone: Act 1 - Monitor (Forward Path, Invincibility, Front of Giant Ring)": LocData(229658152, "Marble Garden Zone: Act 1"),
@@ -248,7 +293,8 @@ monitors = {
     "Marble Garden Zone: Act 1 - Monitor (Fire Shield, Below Spinning Platforms)": LocData(506678821, "Marble Garden Zone: Act 1"),
     "Marble Garden Zone: Act 1 - Monitor (Electric Shield, Behind Spike Crusher)": LocData(469782054, "Marble Garden Zone: Act 1"),
     "Marble Garden Zone: Act 1 - Monitor (Hidden Below Moving Floor)": LocData(721440294, "Marble Garden Zone: Act 1"),
-    "Marble Garden Zone: Act 2 - Monitor (Top Path, Next to Spike Ball, Requires Tails)": LocData(17845795, "Marble Garden Zone: Act 2", char_whitelist=["Tails","Sonic & Tails","Knuckles & Tails"]),
+
+    "Marble Garden Zone: Act 2 - Monitor (Top Path, Next to Spike Ball)": LocData(17845795, "Marble Garden Zone: Act 2", char_whitelist=["Tails","Sonic & Tails","Knuckles & Tails"]),
     "Marble Garden Zone: Act 2 - Monitor (Top Area Ledge #1)": LocData(183520803, "Marble Garden Zone: Act 2"),
     "Marble Garden Zone: Act 2 - Monitor (Top Area Ledge #2)": LocData(181423654, "Marble Garden Zone: Act 2"),
     "Marble Garden Zone: Act 2 - Monitor (Secret Cave A #1)": LocData(332942881, "Marble Garden Zone: Act 2"),
@@ -273,6 +319,7 @@ monitors = {
     "IceCap Zone: Act 1 - Monitor (Bottom of Slide, Near Spikes)": LocData(1408287571, "IceCap Zone: Act 1"),
     "IceCap Zone: Act 1 - Monitor (Knuckles Route, Near Spike Balls)": LocData(1330168662, "IceCap Zone: Act 1", char_whitelist=["Knuckles"]),
     "IceCap Zone: Act 1 - Monitor (Sonic/Tails Route, Before Boss)": LocData(1744159576, "IceCap Zone: Act 1", char_whitelist=["Sonic", "Tails", "Knuckles & Tails"]),
+
     "IceCap Zone: Act 2 - Monitor (Sonic/Tails Route, Near Start)": LocData(201900886, "IceCap Zone: Act 2", char_whitelist=["Sonic", "Tails", "Knuckles & Tails"]),
     "IceCap Zone: Act 2 - Monitor (Sonic/Tails Route, Hidden in Wall)": LocData(483443544, "IceCap Zone: Act 2", char_whitelist=["Sonic", "Tails", "Knuckles & Tails"]),
     "IceCap Zone: Act 2 - Monitor (Sonic/Tails Route, Next to Frozen Switch)": LocData(539018065, "IceCap Zone: Act 2", char_whitelist=["Sonic", "Tails", "Knuckles & Tails"]),
@@ -296,8 +343,8 @@ monitors = {
 
     "Sky Sanctuary Zone - Monitor (Near Beginning)": LocData(246515366, "Sky Sanctuary Zone"),
     "Sky Sanctuary Zone - Monitor (Inside Tower w/Spring)": LocData(180455080, "Sky Sanctuary Zone"),
-    "Sky Sanctuary Zone - Monitor (Hidden in Tall Tower, Requires Tails or Knuckles #1)": LocData(323061411, "Sky Sanctuary Zone", char_whitelist=["Sonic & Tails", "Tails", "Knuckles"]),
-    "Sky Sanctuary Zone - Monitor (Hidden in Tall Tower, Requires Tails or Knuckles #2)": LocData(325158561, "Sky Sanctuary Zone", char_whitelist=["Sonic & Tails", "Tails", "Knuckles"]),
+    "Sky Sanctuary Zone - Monitor (Hidden in Tall Tower #1)": LocData(323061411, "Sky Sanctuary Zone", char_whitelist=["Sonic & Tails", "Tails", "Knuckles"]),
+    "Sky Sanctuary Zone - Monitor (Hidden in Tall Tower #2)": LocData(325158561, "Sky Sanctuary Zone", char_whitelist=["Sonic & Tails", "Tails", "Knuckles"]),
     "Sky Sanctuary Zone - Monitor (After 1st Boss, Below Falling Bridge)": LocData(50431655, "Sky Sanctuary Zone"),
     "Sky Sanctuary Zone - Monitor (Below Ground #1)": LocData(145852067, "Sky Sanctuary Zone"),
     "Sky Sanctuary Zone - Monitor (Below Ground #2)": LocData(143754915, "Sky Sanctuary Zone"),
