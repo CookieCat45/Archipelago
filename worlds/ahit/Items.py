@@ -224,7 +224,7 @@ ahit_items = {
     # Badges
     "Projectile Badge": ItemData(2000300024, ItemClassification.progression),
     "Fast Hatter Badge": ItemData(2000300025, ItemClassification.useful),
-    "Hover Badge": ItemData(2000300026, ItemClassification.filler),
+    "Hover Badge": ItemData(2000300026, ItemClassification.useful),
     "Hookshot Badge": ItemData(2000300027, ItemClassification.progression),
     "Item Magnet Badge": ItemData(2000300028, ItemClassification.progression),
     "No Bonk Badge": ItemData(2000300029, ItemClassification.progression),
