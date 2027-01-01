@@ -164,7 +164,7 @@ def create_junk_items(world: "HatInTimeWorld", count: int) -> List[Item]:
             if world.is_dw_only() and "Pons" in name:
                 continue
 
-            junk_list[name] = junk_weights.get(name)
+            junk_list[name] = junk_weights.get(name, 0)
 
         elif trap_chance > 0 and ic == ItemClassification.trap:
             if name == "Baby Trap":
@@ -224,7 +224,7 @@ ahit_items = {
     # Badges
     "Projectile Badge": ItemData(2000300024, ItemClassification.progression),
     "Fast Hatter Badge": ItemData(2000300025, ItemClassification.useful),
-    "Hover Badge": ItemData(2000300026, ItemClassification.useful),
+    "Hover Badge": ItemData(2000300026, ItemClassification.filler),
     "Hookshot Badge": ItemData(2000300027, ItemClassification.progression),
     "Item Magnet Badge": ItemData(2000300028, ItemClassification.progression),
     "No Bonk Badge": ItemData(2000300029, ItemClassification.progression),
