@@ -90,15 +90,12 @@ def init_rules(world: "Sonic3AIRWorld"):
             world.multiworld.completion_condition[world.player] = \
                 lambda state: old_rule(state) and state.has("Knuckles Act Complete (Doomsday Zone)", world.player)
 
-            if (world.options.KnucklesGoal == KnucklesGoal.option_doomsday
-             or world.options.KnucklesGoal == KnucklesGoal.option_allzones_doomsday):
+            if world.options.KnucklesGoal == KnucklesGoal.option_doomsday or world.options.KnucklesGoal == KnucklesGoal.option_allzones_doomsday:
                 add_rule(doom_entrance, lambda state: get_total_emeralds(state, world) >= 7)
-            elif (world.options.KnucklesGoal == KnucklesGoal.option_doomsday_hyper
-             or world.options.KnucklesGoal == KnucklesGoal.option_allzones_doomsday_hyper):
+            elif world.options.KnucklesGoal == KnucklesGoal.option_doomsday_hyper or world.options.KnucklesGoal == KnucklesGoal.option_allzones_doomsday_hyper:
                 add_rule(doom_entrance, lambda state: get_total_emeralds(state, world) >= 14)
 
-            if (world.options.KnucklesGoal == KnucklesGoal.option_allzones_doomsday
-             or world.options.KnucklesGoal == KnucklesGoal.option_allzones_doomsday_hyper):
+            if world.options.KnucklesGoal == KnucklesGoal.option_allzones_doomsday or world.options.KnucklesGoal == KnucklesGoal.option_allzones_doomsday_hyper:
                 add_rule(doom_entrance, lambda state: all_zones_complete(state, world, True, False, True, True))
         elif world.options.KnucklesGoal == KnucklesGoal.option_allzones_sanctuary:
             world.multiworld.completion_condition[world.player] = \

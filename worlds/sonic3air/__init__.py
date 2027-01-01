@@ -78,6 +78,7 @@ class Sonic3AIRWorld(World):
             "SpecialStageSphereChecksLimit": self.options.SpecialStageSphereChecksLimit.value,
             "SpecialStageRingChecksLimit": self.options.SpecialStageRingChecksLimit.value,
             "starting_zone": self.starting_zone,
+            "WorldVersion": [self.world_version.major, self.world_version.minor, self.world_version.build],
             "exclude_locations": [],
         }
 
